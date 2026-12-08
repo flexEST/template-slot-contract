@@ -1,0 +1,9 @@
+{
+  "name": "template-slot-contract",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=20"},
+  "scripts": {"test": "node --test", "demo": "node audit.mjs examples/staged.json"},
+  "license": "MIT"
+}

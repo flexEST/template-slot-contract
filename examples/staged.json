@@ -1,0 +1,45 @@
+{
+  "components": {
+    "ShipmentCard": {
+      "slots": {
+        "title": {"context": "text", "required": true},
+        "destination": {"context": "url", "required": true},
+        "trackingLabel": {"context": "attribute", "required": false}
+      },
+      "variants": {
+        "warehouse": {"fallbacks": {}},
+        "pickup": {
+          "fallbacks": {
+            "title": {"context": "text", "literal": "Collect your order"},
+            "destination": {"context": "url", "literal": "/pickup"}
+          }
+        }
+      }
+    }
+  },
+  "templates": {
+    "orders/dispatch": [
+      {
+        "id": "warehouse-summary",
+        "component": "ShipmentCard",
+        "variant": "warehouse",
+        "args": {
+          "title": {"context": "text", "source": "shipment.summary"},
+          "destination": {"context": "text", "source": "shipment.destinationName"},
+          "legacyBadge": {"context": "text", "source": "shipment.badge"}
+        }
+      }
+    ],
+    "orders/pickup": [
+      {"id": "pickup-summary", "component": "ShipmentCard", "variant": "pickup", "args": {}}
+    ],
+    "orders/returns": [
+      {
+        "id": "warehouse-return",
+        "component": "ShipmentCard",
+        "variant": "warehouse",
+        "args": {"title": {"context": "text", "source": "return.summary"}}
+      }
+    ]
+  }
+}
